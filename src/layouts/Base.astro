@@ -1,0 +1,46 @@
+---
+/** The only layout: <head>, header, footer. SEO props go straight through. */
+import "@fontsource/zen-kaku-gothic-new/400.css";
+import "@fontsource/zen-kaku-gothic-new/500.css";
+import "@fontsource/zen-kaku-gothic-new/700.css";
+import "@fontsource/shippori-mincho/500.css";
+import "@/styles/global.css";
+
+import Analytics from "@/components/Analytics.astro";
+import Footer from "@/components/Footer.astro";
+import Header from "@/components/Header.astro";
+import Seo, { type Props as SeoProps } from "@/components/Seo.astro";
+import { ui } from "@/data/ui";
+import { site } from "@/site.config";
+
+type Props = SeoProps;
+
+/** Picks light or dark before the first paint: the saved choice, else the system. */
+const themeScript = `(()=>{var r=document.documentElement,m=null;try{m=localStorage.getItem(${JSON.stringify(site.themeStorageKey)})}catch(e){}r.classList.add("js");r.setAttribute("data-theme",m?m:matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")})()`;
+---
+
+<!doctype html>
+<html lang={site.lang} data-theme-key={site.themeStorageKey}>
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="generator" content={Astro.generator} />
+		<script is:inline set:html={themeScript}></script>
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+		<link rel="sitemap" href="/sitemap-index.xml" />
+		<link rel="alternate" type="application/rss+xml" title={ui.feed.title} href="/rss.xml" />
+		<Seo {...Astro.props} />
+		<Analytics />
+	</head>
+	<body>
+		<a href="#main" class="skip-link">{ui.skip}</a>
+		<Header />
+		<main id="main" class="page-content" tabindex="-1">
+			<div class="wrapper">
+				<slot />
+			</div>
+		</main>
+		<Footer />
+	</body>
+</html>

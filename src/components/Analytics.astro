@@ -1,0 +1,25 @@
+---
+/**
+ * Analytics snippets, each gated on its id being set in `site.analytics`.
+ * With every field empty this component renders nothing at all.
+ */
+import { site } from "@/site.config";
+
+const { plausibleDomain, plausibleSrc, umamiId, umamiSrc, gaId } = site.analytics;
+---
+
+{plausibleDomain && <script is:inline defer data-domain={plausibleDomain} src={plausibleSrc} />}
+
+{umamiId && <script is:inline defer data-website-id={umamiId} src={umamiSrc} />}
+
+{gaId && (
+	<>
+		<script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`} />
+		<script is:inline define:vars={{ gaId }}>
+			window.dataLayer = window.dataLayer || [];
+			function gtag() { window.dataLayer.push(arguments); }
+			gtag("js", new Date());
+			gtag("config", gaId);
+		</script>
+	</>
+)}

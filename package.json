@@ -1,0 +1,33 @@
+{
+  "name": "kinu-astro-theme",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Kinu: a free Astro blog theme in Japanese for a fashion designer's notebook, with a reading-first post page and generated mesh-gradient art.",
+  "engines": {
+    "node": ">=22.23.4"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "start": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check",
+    "art": "node scripts/art.mjs",
+    "astro": "astro"
+  },
+  "dependencies": {
+    "@astrojs/markdown-remark": "^7.4.0",
+    "@astrojs/mdx": "^8.2.0",
+    "@astrojs/rss": "^4.0.20",
+    "@astrojs/sitemap": "^3.7.8",
+    "@fontsource/shippori-mincho": "^5.2.0",
+    "@fontsource/zen-kaku-gothic-new": "^5.2.0",
+    "astro": "^7.5.2"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "sharp": "^0.34.0",
+    "typescript": "^6.0.3"
+  }
+}

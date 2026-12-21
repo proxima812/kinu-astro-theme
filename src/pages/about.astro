@@ -1,0 +1,22 @@
+---
+import { getEntry, render } from "astro:content";
+
+import Base from "@/layouts/Base.astro";
+
+const page = await getEntry("pages", "about");
+if (!page) throw new Error("src/content/pages/about.md is missing");
+const { Content } = await render(page);
+const { title, description, image, imageAlt } = page.data;
+---
+
+<Base title={title} description={description} image={image ? image.replace(/\.webp$/, ".png") : undefined}>
+	<article class="post">
+		<header class="post-header">
+			<h1 class="post-title">{title}</h1>
+		</header>
+		<div class="post-content about">
+			{image && <img class="about-art" src={image} alt={imageAlt} width="1200" height="1500" />}
+			<Content />
+		</div>
+	</article>
+</Base>

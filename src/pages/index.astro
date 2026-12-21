@@ -1,0 +1,25 @@
+---
+import Base from "@/layouts/Base.astro";
+import { ui } from "@/data/ui";
+import { formatDate, getPosts, postHref } from "@/lib/content";
+import { site } from "@/site.config";
+
+const all = await getPosts();
+const posts = all.slice(0, site.blog.homeCount);
+---
+
+<Base>
+	<div class="home">
+		<img class="home-art" src="/art/home.webp" width="1600" height="560" alt="" fetchpriority="high" />
+		<h1 class="post-list-heading">{ui.home.heading}</h1>
+		<ul class="post-list home-list">
+			{posts.map((post) => (
+				<li>
+					<time class="post-meta" datetime={post.data.date.toISOString()}>{formatDate(post.data.date)}</time>
+					<h3><a class="post-link" href={postHref(post)}>{post.data.title}</a></h3>
+				</li>
+			))}
+		</ul>
+		{all.length > posts.length && <p><a href="/blog">{ui.home.more} →</a></p>}
+	</div>
+</Base>

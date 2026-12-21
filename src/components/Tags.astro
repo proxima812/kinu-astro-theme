@@ -1,0 +1,17 @@
+---
+/** Coloured tag chips. Each one links to the tag's list. */
+import { tags, type TagId } from "@/data/tags";
+import { tagHref } from "@/lib/content";
+
+interface Props {
+	ids: TagId[];
+	class?: string;
+}
+const { ids, class: className = "post-tags" } = Astro.props;
+---
+
+{ids.length > 0 && (
+	<div class={className}>
+		{ids.map((id) => <a class={`tag tag-${tags[id].color}`} href={tagHref(id)}>{tags[id].label}</a>)}
+	</div>
+)}

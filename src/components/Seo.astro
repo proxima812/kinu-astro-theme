@@ -1,0 +1,87 @@
+---
+/**
+ * Every <head> tag that depends on the page. Defaults come from `site.seo`,
+ * so a page passes only what it overrides. Person and WebSite nodes are
+ * emitted everywhere; the post page adds its BlogPosting through `jsonLd`.
+ */
+import { site } from "@/site.config";
+
+export type JsonLd = Record<string, unknown>;
+
+export interface Props {
+	/** Omit on the home page to use `site.seo.title` verbatim. */
+	title?: string;
+	description?: string;
+	image?: string;
+	imageAlt?: string;
+	type?: "website" | "article";
+	robots?: string;
+	published?: Date;
+	modified?: Date;
+	tags?: string[];
+	jsonLd?: JsonLd[];
+}
+
+const {
+	title,
+	description = site.seo.description,
+	image = site.seo.ogImage,
+	imageAlt = site.seo.ogImageAlt,
+	type = "website",
+	robots = site.seo.robots,
+	published,
+	modified,
+	tags = [],
+	jsonLd = [],
+} = Astro.props;
+
+const origin = Astro.site ?? new URL(site.url);
+const canonical = new URL(Astro.url.pathname.replace(/\/$/, "") || "/", origin).href;
+const absoluteImage = new URL(image, origin).href;
+const pageTitle = title ? site.seo.titleTemplate.replace("%s", title) : site.seo.title;
+
+const graph: JsonLd[] = [
+	{
+		"@type": "Person",
+		"@id": `${origin.href}#author`,
+		name: site.author,
+		url: origin.href,
+		email: site.email,
+		sameAs: site.socials.map((item) => item.href).filter((href) => href.startsWith("http")),
+	},
+	{ "@type": "WebSite", "@id": `${origin.href}#website`, name: site.name, url: origin.href, inLanguage: site.lang, author: { "@id": `${origin.href}#author` } },
+	...jsonLd,
+];
+
+const verification = Object.entries({
+	"google-site-verification": site.seo.verification.google,
+	"msvalidate.01": site.seo.verification.bing,
+	"yandex-verification": site.seo.verification.yandex,
+}).filter(([, value]) => value);
+
+// "<" would let a title close the script element.
+const structuredData = JSON.stringify({ "@context": "https://schema.org", "@graph": graph }).replace(/</g, "\\u003c");
+---
+
+<title>{pageTitle}</title>
+<meta name="description" content={description} />
+<meta name="robots" content={robots} />
+<link rel="canonical" href={canonical} />
+
+<meta property="og:type" content={type} />
+<meta property="og:site_name" content={site.name} />
+<meta property="og:locale" content={site.locale} />
+<meta property="og:title" content={pageTitle} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonical} />
+<meta property="og:image" content={absoluteImage} />
+<meta property="og:image:alt" content={imageAlt} />
+<meta name="twitter:card" content="summary_large_image" />
+{site.seo.twitterSite && <meta name="twitter:site" content={site.seo.twitterSite} />}
+
+{published && <meta property="article:published_time" content={published.toISOString()} />}
+{modified && <meta property="article:modified_time" content={modified.toISOString()} />}
+{tags.map((tag) => <meta property="article:tag" content={tag} />)}
+{verification.map(([name, content]) => <meta name={name} content={content} />)}
+
+<script type="application/ld+json" is:inline set:html={structuredData} />

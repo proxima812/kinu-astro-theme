@@ -1,0 +1,26 @@
+---
+/** Three columns like a notebook's last page: a line about the blog, links, a vertical verse. */
+import Icon from "@/components/Icon.astro";
+import { site } from "@/site.config";
+---
+
+<footer class="site-footer">
+	<div class="wrapper">
+		<div class="footer-col-wrapper">
+			<div class="footer-col footer-col-1">
+				<p>{site.footer.about}</p>
+				<p class="footer-copy">© {new Date().getFullYear()} {site.author}</p>
+			</div>
+			<div class="footer-col footer-col-2">
+				<ul class="social-media-list">
+					{site.socials.map((item) => (
+						<li><a href={item.href}><Icon name={item.icon} /> <span class="username">{item.handle}</span></a></li>
+					))}
+				</ul>
+			</div>
+			<div class="footer-col footer-col-3">
+				{site.footer.verse && <p class="verse" lang={site.lang}>{site.footer.verse}</p>}
+			</div>
+		</div>
+	</div>
+</footer>

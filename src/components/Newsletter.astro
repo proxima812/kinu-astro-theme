@@ -1,0 +1,36 @@
+---
+/**
+ * The subscribe box under posts and on /newsletter. Point
+ * `site.forms.newsletter.action` at Buttondown, Kit, Formspree or your own
+ * endpoint. With it empty, the form confirms in place without sending.
+ */
+import { ui } from "@/data/ui";
+import { site } from "@/site.config";
+
+const { action, emailField } = site.forms.newsletter;
+---
+
+<div class="post-newsletter">
+	<p class="newsletter-lead">{ui.newsletter.lead}</p>
+	<form class="newsletter-form" method="post" action={action || undefined} data-demo={action ? undefined : ""}>
+		<label class="sr-only" for="newsletter-email">{ui.newsletter.label}</label>
+		<input id="newsletter-email" type="email" name={emailField} required autocomplete="email" placeholder={ui.newsletter.placeholder} />
+		<input class="honeypot" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
+		<button type="submit">{ui.newsletter.submit}</button>
+	</form>
+	<p class="newsletter-status" role="status" data-done={ui.newsletter.done}></p>
+	{/* Shown only in `astro dev`, so a live site never tells readers about config files. */}
+	{!action && import.meta.env.DEV && <p class="newsletter-note">{ui.newsletter.demo}</p>}
+</div>
+
+<script>
+	for (const form of document.querySelectorAll<HTMLFormElement>(".newsletter-form[data-demo]")) {
+		form.addEventListener("submit", (event) => {
+			event.preventDefault();
+			const status = form.parentElement?.querySelector<HTMLElement>(".newsletter-status");
+			// The live region is always present; filling it is what gets announced.
+			if (status) status.textContent = status.dataset.done ?? "";
+			form.reset();
+		});
+	}
+</script>

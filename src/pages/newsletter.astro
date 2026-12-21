@@ -1,0 +1,11 @@
+---
+import Newsletter from "@/components/Newsletter.astro";
+import Base from "@/layouts/Base.astro";
+import { ui } from "@/data/ui";
+---
+
+<Base title={ui.newsletter.title} description={ui.newsletter.description}>
+	<h1 class="page-heading">{ui.newsletter.title}</h1>
+	<p>{ui.newsletter.description}</p>
+	<Newsletter />
+</Base>

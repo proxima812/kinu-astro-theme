@@ -1,0 +1,20 @@
+---
+import type { GetStaticPaths } from "astro";
+
+import PostList from "@/components/PostList.astro";
+import Base from "@/layouts/Base.astro";
+import { tags, tagIds, type TagId } from "@/data/tags";
+import { ui } from "@/data/ui";
+import { getPosts } from "@/lib/content";
+
+export const getStaticPaths = (() => tagIds.map((tag) => ({ params: { tag } }))) satisfies GetStaticPaths;
+
+const tag = Astro.params.tag as TagId;
+const { label } = tags[tag];
+const posts = (await getPosts()).filter((post) => post.data.tags.includes(tag));
+---
+
+<Base title={ui.blog.tagTitle(label)} description={ui.blog.tagDescription(label)} robots={posts.length ? undefined : "noindex, follow"}>
+	<h1 class="page-heading">{ui.blog.tagTitle(label)}</h1>
+	<PostList posts={posts} active={tag} />
+</Base>

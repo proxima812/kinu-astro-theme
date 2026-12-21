@@ -1,0 +1,632 @@
+/*
+ * Kinu. One stylesheet, no framework.
+ *
+ * The measurements follow a classic single-column blog (800px wrapper, 42px
+ * post title, 32px h2, 15px rhythm); the colours are traditional Japanese
+ * ones. Change a colour in the two token blocks below, never in the rules.
+ */
+
+/* ---------------------------------------------------------------- tokens */
+
+:root {
+	--paper: #fbf8f1;        /* 生成り kinari */
+	--ink: #1f1d1a;          /* 墨 sumi */
+	--title: #3a3632;
+	--muted: #5f5850;
+	--faint: #716a60;
+	--line: #e6dfd2;
+	--accent: #2b4c7e;       /* 藍 ai */
+	--visited: #5b4a8b;      /* 紫 murasaki */
+	--seal: #b5382c;         /* 紅 beni */
+	--on-seal: #fbf8f1;
+	--rule: #2b4c7e;
+	--code-bg: #efe9dc;
+	--box: #f3eee3;
+	--table-even: #f6f2e9;
+	--table-head: #efe9dc;
+	--caption: #5f5850;
+	--code-border: #30363d;
+	--control: #8a8278;      /* form borders: 3:1 on paper and box */
+
+	--tag-ai-bg: #e3eaf4;       --tag-ai-ink: #24426f;
+	--tag-beni-bg: #f7e2df;     --tag-beni-ink: #9a2f25;
+	--tag-asagi-bg: #ddefef;    --tag-asagi-ink: #22686c;
+	--tag-yamabuki-bg: #fbefd4; --tag-yamabuki-ink: #855a0c;
+	--tag-wakatake-bg: #e2f0e7; --tag-wakatake-ink: #2f6847;
+	--tag-fuji-bg: #ebe7f5;     --tag-fuji-ink: #574a87;
+	--tag-kaki-bg: #fbe6d9;     --tag-kaki-ink: #9a4718;
+	--tag-sakura-bg: #f8e4e6;   --tag-sakura-ink: #93404d;
+
+	--sans: "Zen Kaku Gothic New", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic", sans-serif;
+	--serif: "Shippori Mincho", "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", serif;
+	--mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+
+	color-scheme: light;
+}
+
+/* 夜 yoru: a deep indigo night rather than neutral grey. */
+:root[data-theme="dark"] {
+	--paper: #11151f;
+	--ink: #dcd8ce;
+	--title: #f1ede4;
+	--muted: #a39d92;
+	--faint: #8d877c;
+	--line: #262d3d;
+	--accent: #8fb3e8;
+	--visited: #b9a8e6;
+	--seal: #b23b2f;
+	--on-seal: #fbf8f1;
+	--rule: #8fb3e8;
+	--code-bg: #1b2232;
+	--box: #182030;
+	--table-even: #151b28;
+	--table-head: #1b2232;
+	--caption: #a39d92;
+	--code-border: #30363d;
+	--control: #6b7489;
+
+	--tag-ai-bg: #1d2b44;       --tag-ai-ink: #a9c4ee;
+	--tag-beni-bg: #3a1f1d;     --tag-beni-ink: #f0aaa0;
+	--tag-asagi-bg: #17333a;    --tag-asagi-ink: #94d3d3;
+	--tag-yamabuki-bg: #3a2e14; --tag-yamabuki-ink: #f0cd84;
+	--tag-wakatake-bg: #1b3227; --tag-wakatake-ink: #a3d6b6;
+	--tag-fuji-bg: #29243e;     --tag-fuji-ink: #c8bdf0;
+	--tag-kaki-bg: #3b2418;     --tag-kaki-ink: #f2b48d;
+	--tag-sakura-bg: #3a2228;   --tag-sakura-ink: #f1b9c2;
+
+	color-scheme: dark;
+}
+
+/* Readers with JavaScript off still get their system preference. */
+@media (prefers-color-scheme: dark) {
+	:root:not([data-theme]) {
+		--paper: #11151f; --ink: #dcd8ce; --title: #f1ede4; --muted: #a39d92; --faint: #8d877c;
+		--line: #262d3d; --accent: #8fb3e8; --visited: #b9a8e6; --seal: #b23b2f; --rule: #8fb3e8; --control: #6b7489;
+		--code-bg: #1b2232; --box: #182030; --table-even: #151b28; --table-head: #1b2232; --caption: #a39d92;
+		--tag-ai-bg: #1d2b44; --tag-ai-ink: #a9c4ee; --tag-beni-bg: #3a1f1d; --tag-beni-ink: #f0aaa0;
+		--tag-asagi-bg: #17333a; --tag-asagi-ink: #94d3d3; --tag-yamabuki-bg: #3a2e14; --tag-yamabuki-ink: #f0cd84;
+		--tag-wakatake-bg: #1b3227; --tag-wakatake-ink: #a3d6b6; --tag-fuji-bg: #29243e; --tag-fuji-ink: #c8bdf0;
+		--tag-kaki-bg: #3b2418; --tag-kaki-ink: #f2b48d; --tag-sakura-bg: #3a2228; --tag-sakura-ink: #f1b9c2;
+		color-scheme: dark;
+	}
+}
+
+/* ----------------------------------------------------------------- reset */
+
+body, h1, h2, h3, h4, h5, h6, p, blockquote, pre, hr, dl, dd, ol, ul, figure {
+	margin: 0;
+	padding: 0;
+}
+
+html {
+	-webkit-text-size-adjust: 100%;
+	text-size-adjust: 100%;
+	background-color: var(--paper);
+}
+
+body {
+	font: 400 16px/1.85 var(--sans);
+	color: var(--ink);
+	background-color: var(--paper);
+	font-kerning: normal;
+	font-feature-settings: "palt" 0;
+	line-break: strict;
+	overflow-wrap: anywhere;
+	display: flex;
+	min-height: 100vh;
+	flex-direction: column;
+	-webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, h5, h6, p, blockquote, pre, ul, ol, dl, figure, table {
+	margin-bottom: 15px;
+}
+
+main { display: block; }
+img { max-width: 100%; height: auto; vertical-align: middle; }
+figure > img { display: block; }
+figcaption { font-size: 13px; }
+
+ul, ol { margin-left: 30px; }
+li > ul, li > ol { margin-bottom: 0; }
+
+h1, h2, h3, h4, h5, h6 {
+	font-family: var(--serif);
+	font-weight: 500;
+	color: var(--title);
+	line-height: 1.4;
+	text-wrap: balance;
+}
+
+/* Japanese has no spaces: break titles between phrases, not inside a word. */
+h1, h2, h3, h4, .post-link, .page-link, .filter-btn {
+	word-break: auto-phrase;
+}
+p { text-wrap: pretty; }
+
+a { color: var(--accent); text-decoration: none; }
+a:visited { color: var(--visited); }
+a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 0.2em; }
+
+:focus-visible {
+	outline: 2px solid var(--accent);
+	outline-offset: 2px;
+	border-radius: 2px;
+}
+main:focus { outline: none; }
+
+::selection { background: color-mix(in oklab, var(--seal) 22%, transparent); }
+
+.sr-only {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	padding: 0;
+	margin: -1px;
+	overflow: hidden;
+	clip: rect(0, 0, 0, 0);
+	white-space: nowrap;
+	border: 0;
+}
+
+.skip-link {
+	position: absolute;
+	left: 15px;
+	top: -100px;
+	z-index: 10;
+	padding: 8px 14px;
+	background: var(--ink);
+	color: var(--paper);
+	border-radius: 3px;
+}
+.skip-link:focus { top: 12px; color: var(--paper); }
+
+/* ---------------------------------------------------------- blockquotes */
+
+blockquote {
+	color: var(--muted);
+	border-left: 4px solid var(--line);
+	padding-left: 15px;
+	font-size: 16px;
+	font-family: var(--serif);
+}
+blockquote > :last-child { margin-bottom: 0; }
+
+/* ----------------------------------------------------------------- code */
+
+pre, code {
+	font-family: var(--mono);
+	font-size: 14px;
+	border: 1px solid var(--line);
+	border-radius: 3px;
+	background-color: var(--code-bg);
+}
+code { padding: 1px 5px; }
+pre { padding: 8px 12px; overflow-x: auto; line-height: 1.6; }
+pre > code { border: 0; padding: 0; background: none; }
+/* Code blocks stay dark in both modes (Shiki's github-dark-dimmed). */
+pre.astro-code { border-color: var(--code-border); border-radius: 6px; margin-bottom: 24px; }
+
+/* --------------------------------------------------------------- wrapper */
+
+.wrapper {
+	max-width: calc(800px - 30px * 2);
+	margin-right: auto;
+	margin-left: auto;
+	padding-right: 30px;
+	padding-left: 30px;
+}
+@media screen and (max-width: 800px) {
+	.wrapper {
+		max-width: calc(800px - 30px);
+		padding-right: 15px;
+		padding-left: 15px;
+	}
+}
+.footer-col-wrapper::after, .wrapper::after { content: ""; display: table; clear: both; }
+
+/* ---------------------------------------------------------------- icons */
+
+.svg-icon {
+	width: 16px;
+	height: 16px;
+	display: inline-block;
+	fill: var(--faint);
+	padding-right: 5px;
+	vertical-align: text-top;
+}
+
+/* --------------------------------------------------------------- tables */
+
+table {
+	width: 100%;
+	text-align: left;
+	border-collapse: collapse;
+	border: 1px solid var(--line);
+	margin-bottom: 30px;
+	font-size: 14px;
+}
+table tr:nth-child(even) { background-color: var(--table-even); }
+table th, table td { padding: 10px 15px; border: 1px solid var(--line); }
+table th { background-color: var(--table-head); font-weight: 500; }
+/* Tables sit in a scroll box (added by rehype-kinu), so a wide one scrolls sideways on phones. */
+.table-scroll { overflow-x: auto; margin-bottom: 30px; }
+.table-scroll > table { margin-bottom: 0; }
+thead th { position: sticky; top: 0; }
+
+/* ---------------------------------------------------------- site header */
+
+/* The 5px top rule is indigo: the colour of a working apron. */
+.site-header {
+	border-top: 5px solid var(--rule);
+	border-bottom: 1px solid var(--line);
+	min-height: 55.95px;
+	position: relative;
+}
+
+.site-title {
+	font-family: var(--serif);
+	font-size: 24px;
+	font-weight: 500;
+	line-height: 54px;
+	letter-spacing: 0.01em;
+	float: left;
+	display: inline-flex;
+	align-items: center;
+	gap: 10px;
+}
+.site-title, .site-title:visited { color: var(--title); }
+.site-title:hover { text-decoration: none; }
+
+/* A hanko: one character in a red square, slightly off-true like a real stamp. */
+.seal {
+	display: inline-grid;
+	place-items: center;
+	width: 28px;
+	height: 28px;
+	background: var(--seal);
+	color: var(--on-seal);
+	font-size: 16px;
+	line-height: 1;
+	border-radius: 3px;
+	transform: rotate(-3deg);
+}
+
+.site-nav { float: right; line-height: 54px; }
+.site-nav .nav-trigger { display: none; }
+.site-nav .menu-icon { display: none; }
+.site-nav .page-link { color: var(--ink); line-height: 1.5; font-size: 14px; display: inline-block; padding: 10px 0; }
+.site-nav .page-link:not(:last-child) { margin-right: 20px; }
+.site-nav .page-link[aria-current="page"] { text-decoration: underline; text-decoration-color: var(--seal); text-underline-offset: 0.35em; }
+
+.theme-toggle {
+	float: right;
+	margin: 5px -9px 0 9px;
+	padding: 13px;
+	border: none;
+	background: none;
+	cursor: pointer;
+	line-height: 0;
+	color: var(--title);
+	border-radius: 3px;
+}
+.theme-toggle svg { fill: currentColor; stroke: currentColor; }
+.theme-toggle .theme-icon-moon { stroke: none; }
+.theme-toggle .theme-icon-sun { display: none; }
+:root[data-theme="dark"] .theme-toggle .theme-icon-moon { display: none; }
+:root[data-theme="dark"] .theme-toggle .theme-icon-sun { display: inline; }
+/* The switch needs JavaScript; without it the system setting decides. */
+html:not(.js) .theme-toggle { display: none; }
+
+@media screen and (max-width: 600px) {
+	.site-nav {
+		position: absolute;
+		top: 9px;
+		right: 15px;
+		background-color: var(--paper);
+		border: 1px solid var(--line);
+		border-radius: 5px;
+		text-align: right;
+		z-index: 3;
+	}
+	.site-nav label[for="nav-trigger"] {
+		display: block;
+		float: right;
+		width: 44px;
+		height: 44px;
+		cursor: pointer;
+	}
+	.site-nav .menu-icon {
+		display: block;
+		float: right;
+		width: 44px;
+		height: 30px;
+		line-height: 0;
+		padding-top: 14px;
+		text-align: center;
+	}
+	.site-nav .menu-icon > svg { fill: var(--title); }
+	.site-nav .nav-trigger:focus-visible + label { outline: 2px solid var(--accent); outline-offset: 2px; }
+	.site-nav .nav-trigger { display: block; position: absolute; opacity: 0; width: 1px; height: 1px; }
+	.site-nav input ~ .trigger { clear: both; display: none; }
+	.site-nav input:checked ~ .trigger { display: block; padding-bottom: 5px; }
+	.site-nav .page-link { display: block; margin-left: 20px; padding: 10px 12px; }
+	.site-nav .page-link:not(:last-child) { margin-right: 0; }
+
+	.theme-toggle {
+		position: absolute;
+		top: 5px;
+		right: 62px;
+		margin: 0;
+		z-index: 2;
+	}
+	.site-title { font-size: 24px; }
+}
+
+/* ---------------------------------------------------------- site footer */
+
+.site-footer {
+	border-top: 1px solid var(--line);
+	padding: 30px 0;
+}
+.social-media-list { list-style: none; margin-left: 0; }
+.social-media-list li + li { padding-top: 5px; }
+.social-media-list a:hover { text-decoration: none; }
+.social-media-list a:hover .username { text-decoration: underline; }
+.footer-col-wrapper { font-size: 14px; color: var(--muted); margin-left: -15px; }
+.footer-col { float: left; margin-bottom: 15px; padding-left: 15px; }
+.footer-col-1 { width: calc(35% - 30px / 2); }
+.footer-col-2 { width: calc(20% - 30px / 2); }
+.footer-col-3 { width: calc(45% - 30px / 2); display: flex; justify-content: flex-end; }
+.footer-copy { font-size: 13px; color: var(--faint); }
+
+/* The verse is set top to bottom, right to left, the way a letter would be. */
+.verse {
+	writing-mode: vertical-rl;
+	font-family: var(--serif);
+	font-size: 14px;
+	letter-spacing: 0.25em;
+	line-height: 2;
+	color: var(--muted);
+	white-space: pre-line;
+	margin: 0;
+}
+
+@media screen and (max-width: 800px) {
+	.footer-col-1, .footer-col-2 { width: calc(50% - 30px / 2); }
+	.footer-col-3 { width: calc(100% - 30px / 2); justify-content: flex-start; }
+}
+@media screen and (max-width: 600px) {
+	.footer-col { float: none; width: calc(100% - 30px / 2); }
+}
+
+/* --------------------------------------------------------- page content */
+
+.page-content { padding: 30px 0; flex: 1; }
+.page-heading { font-size: 32px; }
+.post-list-heading { font-size: 24px; }
+.post-list { margin-left: 0; list-style: none; }
+.post-list > li { margin-bottom: 30px; }
+.post-meta { font-size: 14px; color: var(--faint); }
+.post-link { display: block; font-size: 24px; }
+
+/* Home */
+.home-art {
+	display: block;
+	width: 100%;
+	aspect-ratio: 1600 / 560;
+	object-fit: cover;
+	border-radius: 4px;
+	margin-bottom: 30px;
+}
+.home-list > li { margin-bottom: 12px; }
+.home-list h3 { margin-bottom: 0; font-family: var(--sans); font-weight: 400; }
+.home-list .post-link { font-size: 24px; }
+.post-list-heading { margin-bottom: 12px; }
+
+/* Blog list and filter */
+.filter-container { margin-bottom: 32px; }
+/* On phones the filter is one row that scrolls sideways, so posts start on the first screen. */
+@media screen and (max-width: 600px) {
+	.filter-container {
+		display: flex;
+		overflow-x: auto;
+		scrollbar-width: none;
+		margin-inline: -15px;
+		padding-inline: 15px;
+	}
+	.filter-btn { flex: none; }
+}
+.filter-btn {
+	display: inline-block;
+	padding: 9px 16px;
+	margin: 0 8px 8px 0;
+	border: 1px solid var(--line);
+	border-radius: 4px;
+	background: var(--paper);
+	color: var(--ink);
+	font-size: 14px;
+	line-height: 1.5;
+	transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+.filter-btn:visited { color: var(--ink); }
+.filter-btn:hover { background: var(--box); text-decoration: none; color: var(--ink); }
+.filter-btn.active, .filter-btn.active:visited {
+	background: var(--title);
+	border-color: var(--title);
+	color: var(--paper);
+}
+.post-item { padding: 4px 0; }
+.post-item h2 { margin: 0; font-family: var(--sans); font-weight: 400; }
+.post-item .post-meta { margin-bottom: 0; }
+.post-item .post-link { font-size: 24px; }
+.post-item .post-excerpt { color: var(--muted); margin: 0 0 6px; }
+
+/* Tags */
+.post-tags { margin-top: 8px; }
+.tag {
+	display: inline-block;
+	padding: 3px 10px;
+	margin: 0 6px 6px 0;
+	border-radius: 3px;
+	font-size: 13px;
+	font-weight: 500;
+	line-height: 1.6;
+}
+.tag:hover { text-decoration: none; filter: brightness(0.96); }
+.tag-ai, .tag-ai:visited { background: var(--tag-ai-bg); color: var(--tag-ai-ink); }
+.tag-beni, .tag-beni:visited { background: var(--tag-beni-bg); color: var(--tag-beni-ink); }
+.tag-asagi, .tag-asagi:visited { background: var(--tag-asagi-bg); color: var(--tag-asagi-ink); }
+.tag-yamabuki, .tag-yamabuki:visited { background: var(--tag-yamabuki-bg); color: var(--tag-yamabuki-ink); }
+.tag-wakatake, .tag-wakatake:visited { background: var(--tag-wakatake-bg); color: var(--tag-wakatake-ink); }
+.tag-fuji, .tag-fuji:visited { background: var(--tag-fuji-bg); color: var(--tag-fuji-ink); }
+.tag-kaki, .tag-kaki:visited { background: var(--tag-kaki-bg); color: var(--tag-kaki-ink); }
+.tag-sakura, .tag-sakura:visited { background: var(--tag-sakura-bg); color: var(--tag-sakura-ink); }
+
+/* ---------------------------------------------------------------- posts */
+
+.post-header { margin-bottom: 30px; }
+.post-title {
+	font-size: 42px;
+	letter-spacing: 0.01em;
+	line-height: 1.25;
+	margin-bottom: 12px;
+}
+@media screen and (max-width: 800px) {
+	.post-title { font-size: 32px; }
+}
+.post-header .post-meta { margin-bottom: 0; }
+
+.post-content { margin-bottom: 30px; counter-reset: figure; }
+.post-content h2 { font-size: 32px; margin-top: 36px; }
+.post-content h3 { font-size: 24px; margin-top: 28px; }
+.post-content h4 { font-size: 20px; margin-top: 20px; }
+/* The contents list is a signpost, not a section: smaller than the h2s it lists. */
+.post-content .toc-heading { font-size: 20px; margin-top: 28px; }
+.post-content .toc { margin-bottom: 30px; }
+@media screen and (max-width: 800px) {
+	.post-content h2 { font-size: 24px; }
+	.post-content h3 { font-size: 20px; }
+}
+.post-content h2, .post-content h3, .post-content h4, .post-content h5, .post-content h6 {
+	position: relative;
+	scroll-margin-top: 20px;
+}
+.post-content strong { font-weight: 700; }
+/* Links inside the writing are underlined: colour alone is not a cue. */
+.post-content a:not(.heading-anchor) {
+	text-decoration: underline;
+	text-decoration-thickness: 1px;
+	text-underline-offset: 0.25em;
+	text-decoration-color: color-mix(in oklab, currentColor 45%, transparent);
+}
+.post-content a:not(.heading-anchor):hover { text-decoration-color: currentColor; }
+.post-content em { font-style: normal; text-emphasis: filled sesame; -webkit-text-emphasis: filled sesame; }
+
+.heading-anchor {
+	opacity: 0;
+	margin-left: 0.5em;
+	color: var(--faint);
+	text-decoration: none;
+	font-family: var(--sans);
+	font-weight: 400;
+	transition: opacity 0.2s;
+}
+.heading-anchor:visited { color: var(--faint); }
+.post-content h2:hover .heading-anchor,
+.post-content h3:hover .heading-anchor,
+.post-content h4:hover .heading-anchor,
+.post-content h5:hover .heading-anchor,
+.post-content h6:hover .heading-anchor,
+.heading-anchor:focus-visible { opacity: 1; }
+.heading-anchor:hover { color: var(--accent); text-decoration: none; }
+@media (hover: none) {
+	.heading-anchor { opacity: 0.8; padding: 0 6px; }
+}
+
+hr {
+	margin: 48px 0;
+	border: none;
+	border-top: 1px solid var(--line);
+}
+
+/* Figures: `![alt](/art/x.webp "caption")` alone in a paragraph. */
+.post-content figure { margin: 0 0 28px; }
+.post-content figure img { width: 100%; border-radius: 3px; }
+.post-content .caption {
+	counter-increment: figure;
+	margin: 8px auto 0;
+	max-width: 85%;
+	text-wrap: balance;
+	text-align: center;
+	font-size: 13px;
+	line-height: 1.6;
+	color: var(--caption);
+}
+.post-content .caption::before {
+	content: "図 " counter(figure) "　";
+	font-weight: 700;
+}
+:root[data-theme="dark"] :is(.post-content img, .home-art) { filter: brightness(0.82); }
+
+details { margin-bottom: 15px; }
+details summary { cursor: pointer; color: var(--title); }
+
+/* About */
+.about-art {
+	float: right;
+	width: 38%;
+	margin: 6px 0 15px 24px;
+	border-radius: 3px;
+}
+@media screen and (max-width: 600px) {
+	.about-art { float: none; width: 100%; margin: 0 0 20px; aspect-ratio: 4 / 3; object-fit: cover; }
+}
+
+/* ----------------------------------------------------------- newsletter */
+
+.post-newsletter {
+	margin-top: 48px;
+	padding: 24px;
+	background: var(--box);
+	border-radius: 8px;
+}
+.newsletter-lead { margin: 0 0 16px; }
+.newsletter-form { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; }
+.newsletter-form input[type="email"] {
+	flex: 1 1 224px;
+	min-width: 0;
+	min-height: 44px;
+	padding: 0 12px;
+	font: inherit;
+	color: var(--ink);
+	background: var(--paper);
+	border: 1px solid var(--control);
+	border-radius: 4px;
+}
+.newsletter-form input::placeholder { color: var(--faint); opacity: 1; }
+.newsletter-form button {
+	min-height: 44px;
+	padding: 0 20px;
+	font: inherit;
+	font-weight: 500;
+	color: var(--paper);
+	background: var(--title);
+	border: none;
+	border-radius: 4px;
+	cursor: pointer;
+}
+.newsletter-form button:hover { background: var(--accent); }
+:root[data-theme="dark"] .newsletter-form button { background: var(--accent); color: var(--paper); }
+:root[data-theme="dark"] .newsletter-form button:hover { background: var(--title); }
+.honeypot { position: absolute; left: -9999px; }
+.newsletter-status { margin: 12px 0 0; color: var(--tag-wakatake-ink); }
+.newsletter-note { margin: 12px 0 0; font-size: 13px; color: var(--faint); }
+
+@media (prefers-reduced-motion: reduce) {
+	*, *::before, *::after {
+		transition-duration: 0.01ms !important;
+		animation-duration: 0.01ms !important;
+		scroll-behavior: auto !important;
+	}
+}

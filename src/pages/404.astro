@@ -1,0 +1,10 @@
+---
+import Base from "@/layouts/Base.astro";
+import { ui } from "@/data/ui";
+---
+
+<Base title={ui.notFound.title} robots="noindex, follow">
+	<h1 class="page-heading">{ui.notFound.title}</h1>
+	<p>{ui.notFound.text}</p>
+	<p><a href="/">{ui.notFound.back}</a></p>
+</Base>

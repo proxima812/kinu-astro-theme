@@ -1,0 +1,13 @@
+---
+import PostList from "@/components/PostList.astro";
+import Base from "@/layouts/Base.astro";
+import { ui } from "@/data/ui";
+import { getPosts } from "@/lib/content";
+
+const posts = await getPosts();
+---
+
+<Base title={ui.blog.title} description={ui.blog.description}>
+	<h1 class="page-heading">{ui.blog.title}</h1>
+	<PostList posts={posts} />
+</Base>
