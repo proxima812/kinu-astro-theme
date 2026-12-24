@@ -1,6 +1,6 @@
 {
   "name": "kinu-astro-theme",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "private": true,
   "type": "module",
   "description": "Kinu: a free Astro blog theme in Japanese for a fashion designer's notebook, with a reading-first post page and generated mesh-gradient art.",

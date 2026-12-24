@@ -16,6 +16,7 @@ const ART = [
   { name: 'dougu', colors: ['kinari', 'sakura', 'sumi', 'beni'], motif: 'seam' },
   { name: 'home', colors: ['kinari', 'sakura', 'asagi', 'yamabuki'], motif: 'waves', size: [1600, 560] },
   { name: 'about', colors: ['kinari', 'ai', 'sakura'], motif: 'enso', size: [1200, 1500] },
+  { name: 'about', colors: ['kinari', 'ai', 'sakura'], motif: 'enso', size: [1200, 630], file: 'about.png' },
   { name: 'og', colors: ['kinari', 'ai', 'beni'], motif: 'seal', size: [1200, 630], file: '../og.png' },
 ];
 

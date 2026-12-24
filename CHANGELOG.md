@@ -4,6 +4,13 @@ All notable changes to this theme are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the theme uses
 [semantic versioning](https://semver.org).
 
+## [1.0.2] - 2026-12-24
+
+### Fixed
+
+- `/about` has its social image. `npm run art` draws `public/art/about.png` next
+  to the picture on the page.
+
 ## [1.0.1] - 2026-12-24
 
 ### Added

@@ -57,7 +57,7 @@ The first paragraph is also the excerpt on /blog.
 
 [目次]
 
-### First section
+## First section
 ```
 
 `[目次]` alone on a line becomes the contents list. An image alone in its paragraph with a title in quotes becomes a numbered figure.
@@ -76,7 +76,7 @@ The first paragraph is also the excerpt on /blog.
 - Figure numbers, heading links and the contents list are made at build time. Never write them by hand.
 - `npm run art` overwrites `public/og.png` and everything listed in `ART`. Remove an entry before you replace its picture with your own.
 - The home page picture is fixed: `public/art/home.webp`, 1600x560. Replace the file or edit `src/pages/index.astro`.
-- If `image` in `src/content/pages/about.md` is a `.webp`, the page uses the same name with `.png` as its social image. The demo ships no `public/art/about.png`: add a PNG copy next to the picture.
+- If `image` in `src/content/pages/about.md` is a `.webp`, the page uses the same name with `.png` as its social image. Replacing `public/art/about.webp` means replacing `public/art/about.png` (1200x630) too.
 - Colours are tokens in `src/styles/global.css`: one light block and two dark ones with the same values. Change both dark blocks together.
 - `src/content.config.ts` holds the schemas. If the build complains about a field, fix the content file, not the schema.
 - `site.url` has no trailing slash. The `SITE_URL` environment variable overrides it.
