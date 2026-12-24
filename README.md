@@ -33,6 +33,7 @@ English.
 
 ## Contents
 
+- [Set up with an AI assistant](#set-up-with-an-ai-assistant)
 - [Quick start](#quick-start)
 - [Pages](#pages)
 - [Project layout](#project-layout)
@@ -47,6 +48,22 @@ English.
 - [Deploying](#deploying)
 - [Accessibility](#accessibility)
 - [Licence](#licence)
+
+## Set up with an AI assistant
+
+The theme is ready for AI coding tools. `AGENTS.md` tells the assistant what
+lives where, how to do the common jobs and what must not break. Codex, Cursor,
+GitHub Copilot and most other tools read it by themselves; `CLAUDE.md` and
+`GEMINI.md` point Claude Code and Gemini CLI to the same file.
+
+Open this folder in your tool and paste:
+
+```text
+This folder is the Kinu Astro theme. Read AGENTS.md first. Then ask me, in one message, for everything you need to turn the demo into my site. When I answer, replace the demo texts, colours, contacts and images, following the rules in AGENTS.md. Do not invent facts, prices or reviews. Finish with the check and build commands and list what is still a placeholder.
+```
+
+Using a chat without access to files? Attach `AGENTS.md` and
+`src/site.config.ts`, then ask for the edits one file at a time.
 
 ## Quick start
 

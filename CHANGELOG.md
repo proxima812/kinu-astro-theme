@@ -4,6 +4,13 @@ All notable changes to this theme are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the theme uses
 [semantic versioning](https://semver.org).
 
+## [1.0.1] - 2026-12-24
+
+### Added
+
+- `AGENTS.md`: short instructions for AI coding assistants, with `CLAUDE.md` and
+  `GEMINI.md` pointing to it, and a starter prompt in the README.
+
 ## [1.0.0] - 2026-12-21
 
 First public release.
